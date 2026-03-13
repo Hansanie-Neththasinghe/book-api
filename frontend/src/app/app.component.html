@@ -1,0 +1,75 @@
+<div class="container">
+  <h1>Book Management System</h1>
+
+  <div class="glass-card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+      <h2 style="margin: 0;">Library Catalog</h2>
+      <button class="btn-primary" (click)="toggleForm()">
+        {{ showForm ? 'Close Form' : 'Add New Book' }}
+      </button>
+    </div>
+
+    <!-- Form Section -->
+    <div *ngIf="showForm" class="glass-card" style="background: rgba(255, 255, 255, 0.5); margin-bottom: 2rem;">
+      <h3>{{ editingBookId ? 'Edit Book' : 'Add New Book' }}</h3>
+      <form [formGroup] = "bookForm" (ngSubmit) = "onSubmit()">
+        <div class="form-group">
+          <label for="title">Book Title</label>
+          <input id="title" formControlName="title" placeholder="Enter book title">
+        </div>
+        <div class="form-group">
+          <label for="author">Author</label>
+          <input id="author" formControlName="author" placeholder="Enter author name">
+        </div>
+        <div class="form-group">
+          <label for="isbn">ISBN</label>
+          <input id="isbn" formControlName="isbn" placeholder="e.g. 978-0123456789">
+        </div>
+        <div class="form-group">
+          <label for="publicationDate">Publication Date</label>
+          <input id="publicationDate" type="date" formControlName="publicationDate">
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn-primary" [disabled]="!bookForm.valid">
+            {{ editingBookId ? 'Update Book' : 'Save Book' }}
+          </button>
+          <button type="button" class="btn-danger" (click)="toggleForm()">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- List Section -->
+    <div style="overflow-x: auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>ISBN</th>
+            <th>Published</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let book of books">
+            <td><strong>{{ book.title }}</strong></td>
+            <td>{{ book.author }}</td>
+            <td><code>{{ book.isbn }}</code></td>
+            <td>{{ book.publicationDate | date }}</td>
+            <td>
+              <div class="actions">
+                <button class="btn-primary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;" (click)="editBook(book)">Edit</button>
+                <button class="btn-danger" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;" (click)="deleteBook(book.id!)">Delete</button>
+              </div>
+            </td>
+          </tr>
+          <tr *ngIf="books.length === 0">
+            <td colspan="5" style="text-align: center; padding: 2rem; color: #94a3b8;">
+              No books found. Add some to get started!
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

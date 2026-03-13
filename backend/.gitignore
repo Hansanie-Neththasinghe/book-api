@@ -1,0 +1,82 @@
+# =========================
+# .NET / Visual Studio
+# =========================
+
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio Code
+.vscode/
+
+# Rider
+.idea/
+
+# Logs
+*.log
+
+# Build Results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+build/
+bld/
+[Bb]in/
+[Oo]bj/
+
+# .NET Core
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+# IIS Express
+.vs/
+iisexpress/
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+.nuget/
+
+# =========================
+# Angular / Node
+# =========================
+
+node_modules/
+dist/
+tmp/
+out-tsc/
+build/
+
+# Angular cache
+.angular/
+
+# npm
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment files
+src/environments/environment.prod.ts
+src/environments/environment.local.ts
+
+# IDE files
+*.swp
+*.swo
+.DS_Store
+
+# =========================
+# OS Files
+# =========================
+
+Thumbs.db
+Desktop.ini
+.DS_Store
